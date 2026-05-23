@@ -29,3 +29,34 @@ body {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
+
+@keyframes oddsFlash {
+  0% { color: #F1E2D1; }
+  30% { color: #36BA98; background: rgba(54,186,152,0.1); }
+  100% { color: #F1E2D1; }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeSlideUp {
+  from { transform: translateY(8px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(8deg); }
+}
+
+@keyframes confidenceRing {
+  from { stroke-dashoffset: 251; }
+  to { stroke-dashoffset: var(--target-offset); }
+}
+
+@keyframes marqueeTicker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}

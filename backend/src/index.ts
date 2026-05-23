@@ -11,6 +11,7 @@ import { leaderboardRouter } from "./api/routes/leaderboard.js";
 import { agentRouter } from "./api/routes/agent.js";
 import { oracleRouter } from "./api/routes/oracle.js";
 import { initSocket } from "./services/socket.js";
+import { startContractEventListeners } from "./services/events.js";
 import { startScheduler } from "./services/scheduler.js";
 import { startMarketLockWorker } from "./workers/marketLock.js";
 import { startMarketSettleWorker } from "./workers/marketSettle.js";
@@ -32,6 +33,7 @@ app.use("/api/oracle", oracleRouter);
 
 const server = createServer(app);
 initSocket(server);
+startContractEventListeners();
 startScheduler();
 startMarketLockWorker();
 startMarketSettleWorker();

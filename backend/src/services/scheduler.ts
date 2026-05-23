@@ -2,6 +2,7 @@ import cron from "node-cron";
 import { getMatches, getLiveScores } from "./footballData.js";
 import { prisma } from "./prisma.js";
 import { queueMarketLock, queueMarketSettle, queueOddsSync, queueAgentPredict } from "../workers/queues.js";
+import { emitSocket } from "./socket.js";
 
 export function startScheduler() {
   cron.schedule("*/1 * * * *", async () => {
@@ -50,6 +51,13 @@ export function startScheduler() {
     const live = await getLiveScores();
     const items = live.matches ?? [];
     for (const match of items) {
+      emitSocket("match:scoreUpdate", {
+        matchId: String(match.id),
+        homeScore: match.score?.fullTime?.home ?? 0,
+        awayScore: match.score?.fullTime?.away ?? 0,
+        minute: match.minute ?? null
+      });
+      emitSocket("match:live", { matchId: String(match.id) });
       queueOddsSync.add("sync", { matchId: String(match.id) });
       if (match.status === "FINISHED") {
         const stored = await prisma.match.findUnique({ where: { id: String(match.id) } });
@@ -57,6 +65,16 @@ export function startScheduler() {
           await queueMarketSettle.add("settle", { marketId: stored.marketId, matchId: stored.id });
         }
       }
+    }
+  });
+
+  cron.schedule("*/15 * * * * *", async () => {
+    const openMarkets = await prisma.match.findMany({
+      where: { marketId: { not: null }, status: "SCHEDULED" },
+      select: { id: true }
+    });
+    for (const market of openMarkets) {
+      await queueOddsSync.add("sync", { matchId: market.id });
     }
   });
 }
