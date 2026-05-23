@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Match {
+  id          String   @id
+  homeTeam    String
+  awayTeam    String
+  homeFlag    String
+  awayFlag    String
+  kickoffTime DateTime
+  venue       String
+  stage       String
+  marketId    Int?
+  status      String
+  homeScore   Int?
+  awayScore   Int?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model CachedOdds {
+  marketId    Int      @id
+  homeOdds    Float
+  drawOdds    Float
+  awayOdds    Float
+  totalPool   String
+  lastUpdated DateTime @updatedAt
+}
+
+model AgentPrediction {
+  id         Int      @id @default(autoincrement())
+  marketId   Int
+  matchId    String
+  prediction String
+  confidence Int
+  reasoning  String
+  keyFactors String[]
+  ipfsHash   String?
+  txHash     String?
+  wasCorrect Boolean?
+  createdAt  DateTime @default(now())
+}
+
+model UserCache {
+  address         String   @id
+  totalPreds      Int      @default(0)
+  correctPreds    Int      @default(0)
+  reputationScore Float    @default(0)
+  rank            Int?
+  lastSynced      DateTime @updatedAt
+}
