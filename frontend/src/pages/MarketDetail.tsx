@@ -1,6 +1,8 @@
 import { useParams } from 'react-router-dom';
 import Card from '../components/ui/Card';
-import Button from '../components/ui/Button';
+import MarketDetailComponent from '../components/markets/MarketDetail';
+import BetPanel from '../components/markets/BetPanel';
+import AgentPredictionBadge from '../components/agent/AgentPredictionBadge';
 
 export default function MarketDetail() {
   const { id } = useParams();
@@ -11,22 +13,17 @@ export default function MarketDetail() {
           <h1 className="text-3xl font-extrabold">Market #{id}</h1>
           <p className="mt-2 text-cream-dim">Argentina vs France • Quarter-Final • Lusail</p>
         </Card>
+        <MarketDetailComponent />
         <Card className="p-5">
           <h2 className="text-xl font-bold">AI Agent Analysis</h2>
           <p className="mt-3 text-cream-dim">GoalMarket AI favors HOME WIN with controlled uncertainty.</p>
+          <div className="mt-3">
+            <AgentPredictionBadge prediction="HOME_WIN" confidence={73} />
+          </div>
         </Card>
       </section>
       <aside>
-        <Card className="sticky top-24 p-5">
-          <h2 className="text-xl font-bold">Place Prediction</h2>
-          <div className="mt-4 space-y-2">
-            <Button className="w-full border border-teal bg-teal/10">HOME WIN</Button>
-            <Button className="w-full border border-navy-mid">DRAW</Button>
-            <Button className="w-full border border-navy-mid">AWAY WIN</Button>
-          </div>
-          <input className="mt-4 w-full rounded-lg border border-navy-mid bg-navy px-3 py-2 font-mono" defaultValue="0.05" />
-          <Button className="mt-4 w-full bg-teal text-navy">Place Prediction</Button>
-        </Card>
+        <BetPanel />
       </aside>
     </main>
   );

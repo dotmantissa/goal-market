@@ -1,5 +1,6 @@
 import Card from '../components/ui/Card';
 import AgentCard from '../components/agent/AgentCard';
+import AgentAccuracyChart from '../components/agent/AgentAccuracyChart';
 import { useAgentPredictions } from '../hooks/useAgentPredictions';
 import { useSocket } from '../hooks/useSocket';
 
@@ -21,6 +22,9 @@ export default function AgentPage() {
             <div className="text-xl font-bold">{latest?.prediction ?? 'HOME_WIN'}</div>
             <p className="text-cream-dim">{latest?.reasoning ?? 'Awaiting next prediction.'}</p>
           </div>
+        </div>
+        <div className="mt-6">
+          <AgentAccuracyChart data={[{ label: '1', correct: true }, { label: '2', correct: false }, { label: '3', correct: true }]} />
         </div>
       </Card>
     </main>

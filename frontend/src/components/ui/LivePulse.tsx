@@ -1,1 +1,3 @@
-export default function LivePulse() { return null; }
+export default function LivePulse() {
+  return <span className="inline-block h-2.5 w-2.5 rounded-full bg-danger animate-[livePulse_2s_ease-in-out_infinite]" />;
+}
